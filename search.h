@@ -10,22 +10,23 @@
 #include "mothership.h"
 #include "seafloor_survey.h"
 
+#include <vector>
+
 // #include "examples/robot_selector.h" // EXAMPLE
 
 class Search
 {
 public:
-  explicit Search(Mothership &mothership); // REQUIRED
-
+  Search(Mothership &mothership); // REQUIRED
   SearchResult findShipwreck(); // REQUIRED
 
 private:
   Mothership &mothership; // REQUIRED
-
   SeafloorSurvey seafloorSurvey; // OPTIONAL
 
   // int robotsExplored = 0; // EXAMPLE
   // RobotSelector robotSelector; // EXAMPLE
-
   // bool isReachable(int robot) const; // EXAMPLE
+
+  int scoreNextBand(int robot, const std::vector<int> &lastSafeSegment) const;
 };
